@@ -36,5 +36,24 @@ export function createScene() {
   orb.position.copy(lamp.position);
   scene.add(orb);
 
-  return { scene, lamp };
+  // Courtyard walls
+  const wall = (w: number, d: number, x: number, z: number) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, 2.5, d), stone);
+    m.position.set(x, 1.25, z);
+    m.receiveShadow = true;
+    scene.add(m);
+  };
+  wall(20, 0.5, 0, -22);
+  wall(20, 0.5, 0, 8);
+  wall(0.5, 30, -10, -7);
+  wall(0.5, 30, 10, -7);
+
+  // Collision boxes come from every upright mesh, plus the ground.
+  scene.updateMatrixWorld(true);
+  const solids = [new THREE.Box3(new THREE.Vector3(-30, -1, -30), new THREE.Vector3(30, 0, 30))];
+  scene.traverse((o) => {
+    if (o instanceof THREE.Mesh && o.geometry.type === 'BoxGeometry') solids.push(new THREE.Box3().setFromObject(o));
+  });
+
+  return { scene, lamp, solids };
 }

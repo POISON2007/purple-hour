@@ -1,8 +1,9 @@
 # PURPLE HOUR: Project State (2026-12-27)
 
 ## Milestone
-Phase 1a built: test scene with rain, fog, lights, touch drag-to-look, FPS counter. All art is placeholder.
-Builds and renders in headless desktop Chrome. NOT tested on Android. NOT deployed.
+Phase 1b built (test build 0.2): Rapier capsule movement, collision, over-shoulder camera, floating joystick,
+right-side look, Run toggle, keyboard. Tested with emulated touch in headless Chrome only.
+Body and world are placeholders. First zip upload and unpack workflow worked. Android test pending.
 
 ## Delivery method
 GitHub App writes were refused (403). Claude sends update.zip; user uploads it to the repo root;
@@ -60,5 +61,4 @@ purple-hour/
 - Protagonist: Route A (licensed existing model); appearance must not be compromised.
 
 ## Next exact task
-User uploads update.zip, connects Cloudflare Pages, reports the phone FPS and a screenshot.
-Then Phase 1b: camera, capsule movement, collision (Rapier), virtual joystick, keyboard.
+User uploads 0.2 and reports FPS and control feel on the phone. Then Phase 2: protagonist shortlist for approval.

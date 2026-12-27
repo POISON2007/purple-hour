@@ -11,11 +11,19 @@
   #loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#0b0810;letter-spacing:.3em}
   #loading[hidden]{display:none}
   #info{position:fixed;left:max(8px,env(safe-area-inset-left));top:8px;font:12px monospace;white-space:pre;pointer-events:none}
+  body{user-select:none;-webkit-user-select:none}
+  #stick{position:fixed;width:100px;height:100px;margin:-50px;border:1px solid #9d86d055;border-radius:50%;pointer-events:none}
+  #stick[hidden]{display:none}
+  #knob{position:absolute;left:28px;top:28px;width:44px;height:44px;border-radius:50%;background:#9d86d088}
+  #run{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:24px;width:72px;height:72px;border-radius:50%;border:1px solid #9d86d0;background:#1a1228cc;color:#cfc3e6;font:14px Georgia,serif;touch-action:none}
+  #run.on{background:#6b3fb8}
 </style>
 </head>
 <body>
 <div id="loading">PURPLE HOUR<br><small>loading</small></div>
 <div id="info"></div>
+<div id="stick" hidden><div id="knob"></div></div>
+<button id="run">Run</button>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
