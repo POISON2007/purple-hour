@@ -8,7 +8,7 @@ export function createInput(canvas: HTMLElement) {
 
   const reset = () => {
     moveId = lookId = null;
-    sx = sy = 0;
+    sx = sy = dx = dy = 0;
     stick.hidden = true;
     keys.clear();
   };
@@ -57,6 +57,7 @@ export function createInput(canvas: HTMLElement) {
 
   const key = (a: string, b: string) => (keys.has(a) || keys.has(b) ? 1 : 0);
   return {
+    reset,
     /** x = right, y = back; length never above 1. */
     move() {
       let x = sx + key('KeyD', 'ArrowRight') - key('KeyA', 'ArrowLeft');

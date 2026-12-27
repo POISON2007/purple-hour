@@ -1,9 +1,12 @@
 # PURPLE HOUR: Project State (2026-12-27)
 
 ## Milestone
-Phase 1b built (test build 0.2): Rapier capsule movement, collision, over-shoulder camera, floating joystick,
-right-side look, Run toggle, keyboard. Tested with emulated touch in headless Chrome only.
-Body and world are placeholders. First zip upload and unpack workflow worked. Android test pending.
+Test build 0.3: garden, mansion front, entrance hall, key puzzle, two documents, front doors, save/continue,
+pause menu, settings (quality, volume, camera speed), bloom, synthesised sound, lightning, dialogue lines.
+Full playthrough passed in headless phone-sized Chrome (teleport used between spots). NOT verified on Android
+for this version; user reported good FPS on an earlier build. All art is procedural; body is a placeholder.
+Missing: protagonist, animations, combat, enemies, bosses, rest of the mansion, ending, PWA, controller.
+Stubs src/scene.ts and src/rain.ts can be deleted.
 
 ## Delivery method
 GitHub App writes were refused (403). Claude sends update.zip; user uploads it to the repo root;
@@ -61,4 +64,4 @@ purple-hour/
 - Protagonist: Route A (licensed existing model); appearance must not be compromised.
 
 ## Next exact task
-User uploads 0.2 and reports FPS and control feel on the phone. Then Phase 2: protagonist shortlist for approval.
+User tests 0.3 on the phone. Then protagonist shortlist for approval, import and animate.

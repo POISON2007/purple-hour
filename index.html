@@ -3,27 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0810">
 <title>Purple Hour</title>
 <link rel="icon" href="data:,">
 <style>
-  html,body{margin:0;height:100%;overflow:hidden;background:#0b0810;color:#cfc3e6;font:14px Georgia,serif}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b0810;color:#d9cfee;font:15px Georgia,serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
   canvas{display:block;touch-action:none}
-  #loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#0b0810;letter-spacing:.3em}
-  #loading[hidden]{display:none}
-  #info{position:fixed;left:max(8px,env(safe-area-inset-left));top:8px;font:12px monospace;white-space:pre;pointer-events:none}
-  body{user-select:none;-webkit-user-select:none}
-  #stick{position:fixed;width:100px;height:100px;margin:-50px;border:1px solid #9d86d055;border-radius:50%;pointer-events:none}
-  #stick[hidden]{display:none}
-  #knob{position:absolute;left:28px;top:28px;width:44px;height:44px;border-radius:50%;background:#9d86d088}
-  #run{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:24px;width:72px;height:72px;border-radius:50%;border:1px solid #9d86d0;background:#1a1228cc;color:#cfc3e6;font:14px Georgia,serif;touch-action:none}
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,#05030acc)}
+  button,select{font:inherit;color:#e4dbf7;background:#171022e6;border:1px solid #9d86d0aa;border-radius:8px;padding:10px 18px;touch-action:manipulation}
+  .screen{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;overflow:auto;padding:12px;box-sizing:border-box;text-align:center}
+  #loading{background:#0b0810;letter-spacing:.3em}
+  #menu{background:linear-gradient(#0b081088,#0b0810dd)}
+  h1{margin:0;font-weight:normal;letter-spacing:.4em;font-size:clamp(24px,7vh,46px);text-shadow:0 0 24px #8d4dff}
+  #menu button{min-width:200px}
+  .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:13px}
+  input[type=range]{width:110px;accent-color:#8d4dff}
+  #hud>*{position:fixed;z-index:1}
+  #objective{left:max(12px,env(safe-area-inset-left));top:10px;max-width:55vw;text-shadow:0 1px 4px #000;pointer-events:none}
+  #pause{right:max(12px,env(safe-area-inset-right));top:8px;padding:8px 14px}
+  #say{left:12%;right:12%;bottom:18px;text-align:center;font-size:16px;text-shadow:0 1px 6px #000,0 0 3px #000;pointer-events:none}
+  #run,#use{right:max(20px,env(safe-area-inset-right));touch-action:none}
+  #run{bottom:22px;width:72px;height:72px;border-radius:50%;padding:0}
   #run.on{background:#6b3fb8}
+  #use{bottom:112px;min-width:110px;min-height:52px}
+  #stick{position:fixed;z-index:1;width:100px;height:100px;margin:-50px;border:1px solid #9d86d055;border-radius:50%;pointer-events:none}
+  #knob{position:absolute;left:28px;top:28px;width:44px;height:44px;border-radius:50%;background:#9d86d088}
+  #paper{background:#05030acc}
+  #sheet{max-width:520px;max-height:80vh;overflow:auto;background:#d9d1bf;color:#241c2c;border-radius:4px;padding:18px 24px;text-align:left;white-space:pre-wrap}
+  #fps{position:fixed;left:8px;bottom:4px;z-index:2;font:10px monospace;opacity:.6;pointer-events:none}
 </style>
 </head>
 <body>
-<div id="loading">PURPLE HOUR<br><small>loading</small></div>
-<div id="info"></div>
+<div id="hud" hidden>
+  <div id="objective"></div>
+  <button id="pause" aria-label="Pause">II</button>
+  <div id="say"></div>
+  <button id="use" hidden></button>
+  <button id="run">Run</button>
+</div>
 <div id="stick" hidden><div id="knob"></div></div>
-<button id="run">Run</button>
+<div id="menu" class="screen" hidden>
+  <h1>PURPLE HOUR</h1>
+  <button id="resume" hidden>Resume</button>
+  <button id="continue" hidden>Continue</button>
+  <button id="new">New Game</button>
+  <div class="row">
+    <label>Graphics <select id="quality"><option value="performance">Performance</option><option value="balanced" selected>Balanced</option><option value="high">High</option></select></label>
+    <label>Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+    <label>Camera <input id="sense" type="range" min="0.4" max="2" step="0.1" value="1"></label>
+  </div>
+  <small>Turn your phone sideways. Left: move. Right: look.</small>
+</div>
+<div id="paper" class="screen" hidden>
+  <div id="sheet"><b id="paper-title"></b>
+
+<span id="paper-body"></span></div>
+  <button id="paper-close">Close</button>
+</div>
+<div id="loading" class="screen">PURPLE HOUR<br><small>loading</small></div>
+<div id="fps"></div>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
