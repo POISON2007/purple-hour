@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Purple Hour</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b0810;color:#cfc3e6;font:14px Georgia,serif}
+  canvas{display:block;touch-action:none}
+  #loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#0b0810;letter-spacing:.3em}
+  #loading[hidden]{display:none}
+  #info{position:fixed;left:max(8px,env(safe-area-inset-left));top:8px;font:12px monospace;white-space:pre;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="loading">PURPLE HOUR<br><small>loading</small></div>
+<div id="info"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

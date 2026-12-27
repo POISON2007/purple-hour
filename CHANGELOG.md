@@ -1,0 +1,5 @@
+# Changelog
+## 2026-12-27
+- Phase 0: inspected four repositories, started asset manifest, proposed architecture and roadmap.
+- Phase 1a: first test build (placeholder scene).
+- Switched to zip-upload delivery.
